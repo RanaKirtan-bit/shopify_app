@@ -1,19 +1,21 @@
-name = "buy2get1-nextjs"
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
 client_id = "2ce22916515ab4bcc6ca0831f1477030"
+name = "buy2get1-nextjs"
 application_url = "https://represents-certificate-acrobat-thoughts.trycloudflare.com"
 embedded = true
 
+[webhooks]
+api_version = "2026-07"
+
 [access_scopes]
-scopes = "read_products,write_products,write_discounts"
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_discounts,write_products"
 
 [auth]
 redirect_urls = [
   "https://represents-certificate-acrobat-thoughts.trycloudflare.com/api/auth/callback"
 ]
 
-[webhooks]
-api_version = "2026-07"
-
 [pos]
 embedded = false
-

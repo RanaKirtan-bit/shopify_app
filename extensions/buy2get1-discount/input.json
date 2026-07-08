@@ -1,0 +1,23 @@
+{
+  "cart": {
+    "lines": [
+      {
+        "quantity": 3,
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "id": "gid://shopify/ProductVariant/1"
+        }
+      },
+      {
+        "quantity": 1,
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "id": "gid://shopify/ProductVariant/2"
+        }
+      }
+    ]
+  },
+  "discountNode": {
+    "metafield": null
+  }
+}
