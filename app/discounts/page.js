@@ -1,5 +1,5 @@
 import { shopifyGraphql } from "../../lib/shopifyGraphql";
-import Link from "next/link";
+import DiscountsClient from "./DiscountsClient";
 
 export default async function DiscountsPage({ searchParams }) {
   const params = await searchParams;
@@ -21,20 +21,5 @@ export default async function DiscountsPage({ searchParams }) {
 
   const functions = data.shopifyFunctions.nodes;
 
-  return (
-    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-      <h1>Create Discount</h1>
-      <p>Available functions in this app:</p>
-      <ul>
-        {functions.map((fn) => (
-          <li key={fn.id}>
-            {fn.title} ({fn.id}){" "}
-            <Link href={`/discounts/new?shop=${shop}&functionId=${fn.id}`}>
-              Create this discount →
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <DiscountsClient shop={shop} functions={functions} />;
 }

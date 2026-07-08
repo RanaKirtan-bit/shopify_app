@@ -2,6 +2,15 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Card,
+  Form,
+  FormLayout,
+  TextField,
+  Button,
+  InlineError,
+  BlockStack,
+} from "@shopify/polaris";
 
 export default function NewDiscount() {
   const router = useRouter();
@@ -12,8 +21,7 @@ export default function NewDiscount() {
   const [title, setTitle] = useState("Buy 2 Get 1 Free");
   const [error, setError] = useState(null);
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleSubmit() {
     setError(null);
 
     const response = await fetch("/api/discounts/create", {
@@ -33,36 +41,25 @@ export default function NewDiscount() {
   }
 
   return (
-    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-      <h1>Create Buy 2 Get 1 Free Discount</h1>
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "1rem" }}>
-          <label>
-            Discount title:
-            <br />
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              style={{ padding: "8px", width: "300px", marginTop: "4px" }}
-            />
-          </label>
-        </div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <button
-          type="submit"
-          style={{
-            padding: "10px 20px",
-            backgroundColor: "#000",
-            color: "#fff",
-            border: "none",
-            borderRadius: "6px",
-            cursor: "pointer",
-          }}
-        >
-          Save discount
-        </button>
-      </form>
+    <div style={{ padding: "2rem" }}>
+      <Card title="Create Buy 2 Get 1 Free Discount">
+        <Form onSubmit={handleSubmit}>
+          <BlockStack gap="400">
+            <FormLayout>
+              <TextField
+                label="Discount title"
+                value={title}
+                onChange={setTitle}
+                autoComplete="off"
+              />
+            </FormLayout>
+            {error && <InlineError message={error} fieldID="discount-error" />}
+            <Button submit variant="primary">
+              Save discount
+            </Button>
+          </BlockStack>
+        </Form>
+      </Card>
     </div>
   );
 }
