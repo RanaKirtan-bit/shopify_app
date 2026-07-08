@@ -9,12 +9,18 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@shopify/app-bridge-react": "^4.2.11",
+    "@shopify/polaris": "^13.9.5",
+    "@shopify/shopify-api": "^13.1.0",
+    "@shopify/shopify-app-session-storage-prisma": "^9.0.1",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "16.2.10"
+    "eslint-config-next": "16.2.10",
+    "prisma": "^6.19.3"
   }
 }
